@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Pokédex - Type Insecte</title>
+
+    <style>
+        /* STYLE GENERAL */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f5f9;
+            color: #252b42;
+        }
+
+        /* MENU DE NAVIGATION */
+        header {
+            background-color: #202943;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: white;
+            margin: 0 0 20px 0;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 13px;
+            border-radius: 20px;
+            background-color: #35415f;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background-color: #f07832;
+        }
+
+        nav a.active {
+            background-color: #f07832;
+            font-weight: bold;
+        }
+
+        /* BANNIERE */
+        .banner {
+            background: linear-gradient(120deg, #a93226, #f07832);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .banner h2 {
+            font-size: 42px;
+            margin: 0 0 15px 0;
+        }
+
+        .banner p {
+            font-size: 18px;
+        }
+
+        /* CONTENU PRINCIPAL */
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .creatures {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARTE CREATURE */
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #00000015;
+            padding-bottom: 20px;
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            height: 200px;
+            background-color: #fff0e8;
+            padding: 15px;
+        }
+
+        .card h3 {
+            text-align: center;
+            color: #c94d24;
+            font-size: 23px;
+        }
+
+        .description {
+            padding: 0 20px;
+            min-height: 60px;
+            text-align: center;
+        }
+
+        .stats {
+            padding: 10px 20px;
+        }
+
+        .stat {
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .bar {
+            height: 10px;
+            background-color: #eeeeee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #f07832;
+            border-radius: 10px;
+        }
+
+        /* ENCADRE CONSEIL */
+        .tip {
+            background-color: #fff0e8;
+            border-left: 5px solid #f07832;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+
+        /* BOUTON RETOUR */
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 35px auto;
+            padding: 13px 25px;
+            background-color: #202943;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+        }
+
+        .back:hover {
+            background-color: #f07832;
+        }
+
+        /* PIED DE PAGE */
+        footer {
+            background-color: #202943;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<style>
+.card{position:relative;cursor:pointer;transition:transform .25s}
+.card:hover{transform:translateY(-10px) rotate(0) scale(1.03);z-index:2}
+.card img{animation:flotte 3s ease-in-out infinite}
+.card.go img{animation:boum .6s}
+.cri{position:absolute;top:80px;left:0;right:0;text-align:center;font-size:28px;font-weight:900;color:#fff;text-shadow:0 0 6px #000,3px 3px 0 #000;animation:cri 1.2s forwards;pointer-events:none}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.fx i{position:absolute;font-style:normal;animation:vol linear infinite;opacity:.7}
+.banner h2{font-size:clamp(40px,10vw,90px)}
+@keyframes flotte{50%{transform:translateY(-12px)}}
+@keyframes boum{30%{transform:scale(1.3) rotate(-12deg)}65%{transform:scale(.9) rotate(10deg)}}
+@keyframes cri{from{transform:scale(.3)}30%{transform:scale(1.4)}to{opacity:0;transform:translateY(-60px)}}
+@keyframes vol{from{transform:translate(0,var(--a))}to{transform:translate(var(--x),var(--b)) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.card img{animation:none}}
+body{background:radial-gradient(at top,#1f3d0a,#07050c);color:#fff}.banner{background:linear-gradient(120deg,#1f3d0a,#9fe030);color:#fff;border-bottom:6px double #fff}.card{background:#ffffff14;border:2px solid #9fe030;border-radius:40px 40px 4px 4px;box-shadow:0 0 25px #9fe03088}.card h3{color:#9fe030}.progress{background:#9fe030!important}.tip{background:#ffffff14;border-color:#9fe030}
+h1,.banner h2,.card h3,.cri{font-family:"Bungee",cursive}</style>
+<style>.card img{height:240px;padding:4px}</style>
+<style>.card{clip-path:polygon(25% 0,75% 0,100% 15%,100% 85%,75% 100%,25% 100%,0 85%,0 15%);background:#4d7a12;padding:30px 0}.banner{background:repeating-linear-gradient(45deg,#222 0 25px,#e6b800 25px 50px);text-shadow:0 0 8px #000}</style>
+<style>body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23b8e86a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231f4d12%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M0%20800Q-60%20450%2020%20330Q70%20500%2040%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M347%20800Q287%20461%20367%20541Q417%20561%20387%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M694%20800Q634%20472%20714%20502Q764%20622%20734%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M1041%20800Q981%20483%201061%20463Q1111%20533%201081%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M188%20800Q128%20494%20208%20374Q258%20544%20228%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M535%20800Q475%20505%20555%20335Q605%20605%20575%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M882%20800Q822%20516%20902%20546Q952%20516%20922%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M29%20800Q-31%20527%2049%20507Q99%20577%2069%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M376%20800Q316%20538%20396%20418Q446%20588%20416%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M723%20800Q663%20549%20743%20379Q793%20649%20763%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M1070%20800Q1010%20560%201090%20340Q1140%20560%201110%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M217%20800Q157%20571%20237%20551Q287%20621%20257%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M564%20800Q504%20582%20584%20462Q634%20632%20604%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M911%20800Q851%20593%20931%20423Q981%20543%20951%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M58%20800Q-2%20604%2078%20384Q128%20604%2098%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M405%20800Q345%20615%20425%20345Q475%20515%20445%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M752%20800Q692%20626%20772%20506Q822%20526%20792%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M1099%20800Q1039%20637%201119%20467Q1169%20587%201139%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M246%20800Q186%20648%20266%20428Q316%20648%20286%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M593%20800Q533%20459%20613%20339Q663%20509%20633%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M940%20800Q880%20470%20960%20550Q1010%20570%20980%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M87%20800Q27%20481%20107%20511Q157%20631%20127%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M434%20800Q374%20492%20454%20472Q504%20542%20474%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M781%20800Q721%20503%20801%20383Q851%20553%20821%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M1128%20800Q1068%20514%201148%20344Q1198%20614%201168%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M275%20800Q215%20525%20295%20555Q345%20525%20315%20800Z%22%20fill%3D%22%234a9e28%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M622%20800Q562%20536%20642%20516Q692%20586%20662%20800Z%22%20fill%3D%22%231d5212%22%20opacity%3D%220.85%22/%3E%3Cpath%20d%3D%22M969%20800Q909%20547%20989%20427Q1039%20597%201009%20800Z%22%20fill%3D%22%232f7a1c%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22347%22%20cy%3D%22211%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22694%22%20cy%3D%22122%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%221041%22%20cy%3D%2233%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22535%22%20cy%3D%22255%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22882%22%20cy%3D%22166%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2277%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22376%22%20cy%3D%2288%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22723%22%20cy%3D%22299%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%221070%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22217%22%20cy%3D%22121%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22132%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22911%22%20cy%3D%2243%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22254%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22405%22%20cy%3D%22165%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22752%22%20cy%3D%22176%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%221099%22%20cy%3D%2287%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22246%22%20cy%3D%22298%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3Ccircle%20cx%3D%22593%22%20cy%3D%229%22%20r%3D%226%22%20fill%3D%22%23ffd21f%22%20opacity%3D%221%22/%3E%3C/svg%3E") center/cover fixed}.banner{background:#0006;color:#fff}.intro{background:#000a;color:#fff;border-radius:20px;padding:8px}</style>
+<style>.card,.card:nth-child(n){clip-path:none;transform:none;margin:0;border-radius:18px;overflow:hidden;padding:0 0 18px}.creatures,.card:nth-child(n){align-self:stretch}.card .description{display:block;min-height:0;padding:0 16px}.card .stats{padding:8px 20px}.card h3{font-size:clamp(22px,6vw,30px);overflow-wrap:anywhere;padding:0 8px}.card img{width:100%;height:240px;border-radius:0;order:0}.creatures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));overflow:visible;padding:0;border:0;gap:25px}.card:nth-child(n){display:block;width:auto;grid-column:auto}</style>
+</head>
+
+<body>
+
+    <!-- MENU DE NAVIGATION -->
+    <header>
+        <h1>MINI POKÉDEX</h1>
+
+        <nav>
+            <a href="../index.html">Accueil</a>
+            <a href="normal.html">Normal</a>
+            <a href="feu.html">Feu</a>
+            <a href="eau.html">Eau</a>
+            <a href="plante.html">Plante</a>
+            <a href="electrik.html">Électrik</a>
+            <a href="glace.html">Glace</a>
+            <a href="combat.html">Combat</a>
+            <a href="poison.html">Poison</a>
+            <a href="sol.html">Sol</a>
+            <a href="vol.html">Vol</a>
+            <a href="psy.html">Psy</a>
+            <a href="insecte.html" class="active">Insecte</a>
+            <a href="roche.html">Roche</a>
+            <a href="spectre.html">Spectre</a>
+            <a href="dragon.html">Dragon</a>
+            <a href="tenebres.html">Ténèbres</a>
+            <a href="acier.html">Acier</a>
+            <a href="fee.html">Fée</a>
+        </nav>
+    </header>
+
+    <!-- BANNIERE -->
+    <section class="banner">
+        <h2>🐞 Type Insecte</h2>
+        <p>Entre dans l’univers Insecte !</p>
+    </section>
+
+    <!-- CONTENU -->
+    <main>
+
+        <section class="intro">
+            <h2>Les créatures de type Insecte</h2>
+            <p>Découvre les créatures de type Insecte !</p>
+        </section>
+
+        <section class="creatures">
+
+            <!-- CREATURE 1 -->
+            <article class="card">
+                <img src="../images/cornacier.png" alt="Illustration de Cornacier" style="background:radial-gradient(circle,#3f6b1f88,#08060f 75%)">
+
+                <h3>Cornacier</h3>
+
+                <p class="description">Son attaque favorite : Corne broyeuse.</p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label"><span>PV</span><span>55</span></div>
+                        <div class="bar"><div class="progress" style="width:55%"></div></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label"><span>Attaque</span><span>65</span></div>
+                        <div class="bar"><div class="progress" style="width:65%"></div></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label"><span>Défense</span><span>45</span></div>
+                        <div class="bar"><div class="progress" style="width:45%"></div></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CREATURE 2 -->
+            <article class="card">
+                <img src="../images/arachneon.png" alt="Illustration de Arachnéon" style="background:radial-gradient(circle,#222b3388,#08060f 75%)">
+
+                <h3>Arachnéon</h3>
+
+                <p class="description">Son attaque favorite : Toile piège.</p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label"><span>PV</span><span>95</span></div>
+                        <div class="bar"><div class="progress" style="width:95%"></div></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label"><span>Attaque</span><span>70</span></div>
+                        <div class="bar"><div class="progress" style="width:70%"></div></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label"><span>Défense</span><span>90</span></div>
+                        <div class="bar"><div class="progress" style="width:90%"></div></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CREATURE 3 -->
+            <article class="card">
+                <img src="../images/papilume.png" alt="Illustration de Papilume" style="background:radial-gradient(circle,#e07a1f88,#08060f 75%)">
+
+                <h3>Papilume</h3>
+
+                <p class="description">Son attaque favorite : Poudre magique.</p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label"><span>PV</span><span>65</span></div>
+                        <div class="bar"><div class="progress" style="width:65%"></div></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label"><span>Attaque</span><span>85</span></div>
+                        <div class="bar"><div class="progress" style="width:85%"></div></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label"><span>Défense</span><span>55</span></div>
+                        <div class="bar"><div class="progress" style="width:55%"></div></div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="tip">
+            <h3>💡 À savoir !</h3>
+            <p>Les créatures de type Insecte sont efficaces contre la Plante, mais craignent le type Feu.</p>
+        </section>
+
+        <a href="../index.html" class="back">
+            ← Retour au Pokédex
+        </a>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>Mini Pokédex - Projet collaboratif avec Git</p>
+    </footer>
+
+<div class="fx" aria-hidden="true"></div>
+<script>
+const fx=document.querySelector('.fx');
+for(let n=0;n<28;n++){const i=document.createElement('i');i.textContent='🐞';
+i.style.cssText=`left:${Math.random()*100}%;top:0;`+`font-size:${10+Math.random()*22}px;animation-duration:${4+Math.random()*7}s;animation-delay:-${Math.random()*9}s;--a:105vh;--b:-10vh;--x:${(Math.random()*160-80)+'px'}`;fx.append(i)}
+const cris=["CORNE BROYEUSE", "TOILE PIÈGE", "POUDRE MAGIQUE"];
+document.querySelectorAll('.card').forEach((c,n)=>{c.tabIndex=0;
+const go=()=>{if(c.classList.contains('go'))return;c.classList.add('go');const t=document.createElement('div');t.className='cri';t.textContent=cris[n];c.append(t);setTimeout(()=>{t.remove();c.classList.remove('go')},1200)};
+c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});
+</script>
+<style>
+.card{--x:50%;--y:50%}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#fff9,transparent 25%),linear-gradient(115deg,transparent 30%,#0ff6,#f0f6,#ff06,transparent 70%) var(--x) 0/250% 100%;mix-blend-mode:overlay;opacity:0;transition:opacity .2s}
+.card:hover::after,.card.go::after{opacity:1}
+.progress{animation:charge 1.4s ease-out}
+@keyframes charge{from{width:0}}
+.scene{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;background:repeating-conic-gradient(#000 0 6deg,#222 0 12deg);color:#fff;text-align:center;animation:scene 1.8s forwards;cursor:pointer}
+.scene img{width:min(90vw,600px);height:55vh;filter:drop-shadow(0 0 35px #fff);animation:zoom 1.8s forwards}
+.scene b{font:900 clamp(34px,9vw,90px) Impact,sans-serif;text-shadow:5px 5px 0 #d7261e;animation:zoom .5s}
+@keyframes scene{0%{filter:invert(1)}8%{filter:none}85%{opacity:1}100%{opacity:0}}
+@keyframes zoom{0%{transform:scale(.1) rotate(-20deg)}25%{transform:scale(1.15)}35%,45%,55%{transform:translateX(-18px)}40%,50%{transform:translateX(18px)}100%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.scene,.scene *,.progress{animation:none!important}}
+</style>
+<script>
+let son;
+function boum(){try{son=son||new AudioContext();const o=son.createOscillator(),g=son.createGain(),t=son.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(600,t);o.frequency.exponentialRampToValueAtTime(40,t+.8);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(son.destination);o.start();o.stop(t+.9)}catch(e){}}
+document.querySelectorAll('.card').forEach(c=>{
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.transform=`perspective(700px) rotateY(${(x-.5)*18}deg) rotateX(${(.5-y)*18}deg) scale(1.04)`});
+c.addEventListener('pointerleave',()=>c.style.transform='');
+const attaque=()=>{if(document.querySelector('.scene'))return;const d=document.createElement('div');d.className='scene';d.append(c.querySelector('img').cloneNode(true));const b=document.createElement('b');b.textContent=c.querySelector('h3').textContent+' : '+(c.querySelector('.cri')?.textContent||'ATTAQUE !');d.append(b);document.body.append(d);boum();const fin=()=>d.remove();d.onclick=fin;setTimeout(fin,1800)};
+c.addEventListener('click',attaque);c.addEventListener('keydown',e=>{if(e.key==='Enter')attaque()})});
+</script>
+</body>
+</html>
